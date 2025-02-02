@@ -150,14 +150,14 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin  {
       }
       if (event.snapshot.key == "CDC") {
         cdc = event.snapshot.value;
-        if (cdc  == 1.0 ) {
+        if (cdc  == 0.0 ) {
           sendNotification(
               "Power Off ","Battery mode ON :$b1%");
         }
       }
       if(event.snapshot.key == "INC"){
         inc = event.snapshot.value ;
-        if (inc  == 1.0 ) {
+        if (inc  == 0.0 ) {
           sendNotification(
               "Fire Alert", "Gaz detected ");
         }
@@ -393,7 +393,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin  {
                                 ),
                               ),
                             ),
-                            if (inc == 0) ...[
+                            if (inc == 1) ...[
                               Image.asset('asset/images/fire-flames.gif'),
                               Positioned(
                                   bottom: 50,
